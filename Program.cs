@@ -15,13 +15,80 @@
         static Piece[,] board = new Piece[8, 8];
 
         static void Main(string[] args)
-        {        
-            SetupStartingPosition(board);          
+        {
+            SetupStartingPosition(board);
             PrintBoard(board);
+
+            PlayLoop();
+
             Console.WriteLine("\nPress any key to exit.");
             Console.ReadLine();
         }
-        
+        static void PlayLoop()
+        {
+            Console.WriteLine("Commands: m=move, p=print, q=quit");
+
+            while (true)
+            {
+                Console.Write("\n[m/p/q]: ");
+                string cmd = Console.ReadLine();
+
+                if (cmd == "q")
+                {
+                    break;
+                }
+                else if (cmd == "p")
+                {
+                    PrintBoard(board);
+                    continue;
+                }
+                else if (cmd == "m")
+                {
+                    int rows = board.GetLength(0);
+                    int cols = board.GetLength(1);
+
+                    // Kilde
+                    int fromRow = ReadIndex($"From row (0..{rows - 1}): ", 0, rows - 1);
+                    int fromCol = ReadIndex($"From col (0..{cols - 1}): ", 0, cols - 1);
+
+                    Piece piece = board[fromRow, fromCol];
+                    if (piece == Piece.Empty)
+                    {
+                        Console.WriteLine("No piece at source.");
+                        continue;
+                    }
+
+                    // Destination
+                    int toRow = ReadIndex($"To row (0..{rows - 1}): ", 0, rows - 1);
+                    int toCol = ReadIndex($"To col (0..{cols - 1}): ", 0, cols - 1);
+
+                    // Flyt (ingen skakregler)
+                    board[toRow, toCol] = piece;
+                    board[fromRow, fromCol] = Piece.Empty;
+
+                    Console.WriteLine($"Moved piece {piece} from ({fromRow},{toRow}) to ({toRow}, {toCol})" );
+                    PrintBoard(board);
+                }
+                else
+                {
+                    Console.WriteLine("Unknown command. Use m/p/q.");
+                }
+            }
+
+            Console.WriteLine("Exiting…");
+
+        }
+        static int ReadIndex(string prompt, int min, int max)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                if (int.TryParse(Console.ReadLine(), out int v) && v >= min && v <= max)
+                    return v;
+
+                Console.WriteLine("Invalid index!");
+            }
+        }
         static void SetupStartingPosition(Piece[,] b)
         {
             // Black oficer pieces in the upper row
@@ -62,7 +129,7 @@
 
                 for (int col = 0; col < 8; col++)
                 {
-                    if ((col + row) % 2 ==1) // black background for uneven, white for even.
+                    if ((col + row) % 2 == 1) // black background for uneven, white for even.
                     {
                         Console.BackgroundColor = ConsoleColor.White;
                         Console.ForegroundColor = ConsoleColor.Black;
@@ -81,6 +148,6 @@
                 Console.WriteLine();
             }
             Console.WriteLine("  a b c d e f g h"); // column labels
-        }               
+        }
     }
 }
