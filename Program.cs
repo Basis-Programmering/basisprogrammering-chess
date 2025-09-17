@@ -47,9 +47,9 @@
                     int rows = board.GetLength(0);
                     int cols = board.GetLength(1);
 
-                    // Kilde
-                    int fromRow = ReadIndex($"From row (0..{rows - 1}): ", 0, rows - 1);
+                    
                     int fromCol = ReadIndex($"From col (0..{cols - 1}): ", 0, cols - 1);
+                    int fromRow = ReadIndex($"From row (0..{rows - 1}): ", 0, rows - 1);
 
                     Piece piece = board[fromRow, fromCol];
                     if (piece == Piece.Empty)
@@ -59,10 +59,11 @@
                     }
 
                     // Destination
-                    int toRow = ReadIndex($"To row (0..{rows - 1}): ", 0, rows - 1);
-                    int toCol = ReadIndex($"To col (0..{cols - 1}): ", 0, cols - 1);
 
-                    // Flyt (ingen skakregler)
+                    int toCol = ReadIndex($"To col (0..{cols - 1}): ", 0, cols - 1);
+                    int toRow = ReadIndex($"To row (0..{rows - 1}): ", 0, rows - 1);
+
+                    // Move Remember board is drawn "upside down"
                     board[toRow, toCol] = piece;
                     board[fromRow, fromCol] = Piece.Empty;
 
